@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0c0c0b;
+  --color-surface: #141412;
+  --color-surface-elevated: #1b1b18;
+  --color-ink: #f4f2eb;
+  --color-muted: #98958b;
+  --color-dim: #66635b;
+  --color-lime: #d4ff32;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #0c0c0b;
+  --surface: #141412;
+  --surface-elevated: #1b1b18;
+  --ink: #f4f2eb;
+  --muted: #98958b;
+  --dim: #66635b;
+  --lime: #d4ff32;
+  --rule: rgba(244, 242, 235, 0.11);
+  --rule-strong: rgba(244, 242, 235, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: none !important;
+  }
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Editorial warm-grain texture — ultra subtle like print stock */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Crisp Swiss hairline rules */
+.hairline-t {
+  border-top: 1px solid var(--rule);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+.hairline-y {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Animated editorial underline link */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background-color: var(--lime);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0c0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2e2a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4ff32;
+}
+
+/* Crisp accessible focus outline */
+:focus-visible {
+  outline: 1.5px solid #d4ff32;
+  outline-offset: 4px;
+}
+
+/* Desaturate Orbit Plan AI artwork gracefully to harmonize with warm obsidian + lime */
+.orbit-editorial-img {
+  filter: grayscale(78%) contrast(1.12) brightness(0.86);
+  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .orbit-editorial-img {
+  filter: grayscale(18%) contrast(1.08) brightness(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
